@@ -6,7 +6,7 @@ L'application doit s'afficher après qu'un utilisateur ait scanné un QR Code, e
 
 Où?
 Réception des commandes => sur téléphone
-Gestion et modification des fiches repas => téléphone ? Interface dédié sur ordi ?
+Gestion et modification des fiches repas => 
 
 Quand?
 
@@ -15,7 +15,22 @@ Comment?
 Le client reçoit des appels, ou des messages pour les commandes, ce qui consititue, selon lui, une perte de temps
 
 Combien?
-
+Pas de budget pour un abonnement chez un hébergeur
 
 Pourquoi?
 Le client a besoin de consacrer du temps en cuisine pour faire les plats, mais il doit aussi consacrer beaucoups de temps aux appels, aux messages, et au fait de moter les commandes.
+
+
+
+
+Forces
+
+
+Faiblesses
+Obligation pour le client de partager son temps entre la cuisine et le traitement des commandes par appels, et messages.
+
+Opportunités
+Possibilité de prendre plus de commandes
+
+Menaces
+Si les clients doivent renseigné leurs noms et prénoms, il faudra faire attention au RGPD
