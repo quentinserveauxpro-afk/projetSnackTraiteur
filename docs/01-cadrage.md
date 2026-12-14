@@ -11,6 +11,7 @@ L'application doit s'afficher après qu'un utilisateur ait scanné un QR Code, e
 ### Où?
 
 Réception des commandes => sur téléphone
+
 Gestion et modification des fiches repas => 
 
 ### Quand?
@@ -22,7 +23,9 @@ Le client reçoit des appels, ou des messages pour les commandes, ce qui consiti
 
 ### Combien?
 
-Pas de budget pour un abonnement chez un hébergeur
+Pas de budget pour un abonnement chez un hébergeur.
+
+Investissement de 400 euros.
 
 ### Pourquoi?
 
