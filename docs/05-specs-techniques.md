@@ -1,9 +1,9 @@
 ## Technologies utilisés
 
-Langage: Php
+Frontend: React + Vite
 
-Framework:  Symfony
+Hébergement: Cloudflare Pages
 
-Base de données: Neon + PostgreSQL
+Backend/API: Workers
 
-Serveur: Render
+Bases de données: Cloudflare D1 (SQLite)
