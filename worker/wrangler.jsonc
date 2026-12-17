@@ -1,0 +1,27 @@
+{
+  // API (Cloudflare Worker). Le site est hébergé sur Cloudflare Pages (../wrangler.jsonc)
+  // et lui transmet les requêtes /api/* via une liaison de service (service binding).
+  // Les secrets (GERANT_EMAIL, GERANT_PASSWORD, SESSION_SECRET) ne sont PAS ici :
+  // en local ils vont dans worker/.dev.vars, en production via `wrangler secret put`.
+  "name": "snack-traiteur-api",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  // Pas d'URL publique workers.dev : l'API n'est joignable qu'à travers le site.
+  "workers_dev": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "snack-traiteur",
+      "database_id": "ab7c9f08-fe2b-4a8d-b72e-f8190e8b2e5d",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  // Photos des plats. Bucket privé : les images sont servies par le Worker (/api/photos/…).
+  // En local, Wrangler simule le bucket ; en production il faut l'avoir créé (R2 activé sur le compte).
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "snack-traiteur-photos"
+    }
+  ]
+}

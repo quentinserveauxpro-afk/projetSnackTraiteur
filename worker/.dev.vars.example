@@ -1,0 +1,6 @@
+# Copier ce fichier en .dev.vars (non versionné) pour le développement local.
+# En production, définir ces valeurs avec : npx wrangler secret put <NOM>
+GERANT_EMAIL=gerant@snack.local
+GERANT_PASSWORD=changez-moi
+# Chaîne aléatoire longue, par exemple : openssl rand -base64 32
+SESSION_SECRET=remplacez-par-une-valeur-aleatoire
