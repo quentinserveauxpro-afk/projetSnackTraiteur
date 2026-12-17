@@ -1,0 +1,14 @@
+# Dépendances et site compilé
+node_modules/
+dist/
+
+# Wrangler : état local (D1, R2) et secrets de développement
+.wrangler/
+.dev.vars
+worker/.dev.vars
+!worker/.dev.vars.example
+
+# Divers
+.env
+*.log
+.DS_Store
