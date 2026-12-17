@@ -4,7 +4,7 @@ Frontend: React + Vite
 
 Hébergement: Cloudflare Pages
 
-Backend/API: Workers
+Backend/API: Cloudflare Workers
 
 Bases de données: Cloudflare D1 (SQLite)
 
