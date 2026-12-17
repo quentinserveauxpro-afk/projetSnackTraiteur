@@ -282,16 +282,8 @@ textarea {
 }
 
 .vague {
-  position: relative;
-  height: 14px;
-  background: url('./assets/vague-mobile.svg') repeat-x -10px 0 / 400px 9px;
-}
-
-.vague-losange {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  height: 9px;
+  background: url('./assets/vague-mobile.svg') repeat-x 0 0 / 400px 9px;
 }
 
 @media (min-width: 768px) {

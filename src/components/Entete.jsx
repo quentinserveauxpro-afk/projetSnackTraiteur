@@ -1,4 +1,3 @@
-import losange from '../assets/vague-losange.svg';
 import { Lien } from '../navigation.jsx';
 
 /*
@@ -37,9 +36,7 @@ export default function Entete({ titre, retour, action, titreAGauche = false, ce
         )}
         {action && <div className="entete-action">{action}</div>}
       </div>
-      <div className="vague" aria-hidden="true">
-        <img src={losange} alt="" width="14" height="14" className="vague-losange" />
-      </div>
+      <div className="vague" aria-hidden="true" />
     </header>
   );
 }
