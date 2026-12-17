@@ -46,7 +46,7 @@ Vite relaie les appels `/api/*` vers le Worker (voir `vite.config.js`).
 - Espace client : `http://localhost:5173/`
 - Espace gérant : `http://localhost:5173/#/gerant`, avec les identifiants de `worker/.dev.vars`.
   Les deux espaces sont volontairement séparés : le site client ne contient **aucun lien** vers l'espace gérant.
-  En production : https://snack-traiteur.pages.dev/#/gerant (à mettre en favori sur le téléphone du gérant).
+  En production : https://snack-tipayet.pages.dev/#/gerant (à mettre en favori sur le téléphone du gérant).
 
 > Les commandes ne sont acceptées que de **9 h à 11 h** et de **17 h à 21 h**, heure de La Réunion. En dehors de ces créneaux, l'API répond `403`. C'est normal.
 
@@ -139,7 +139,7 @@ docs/                 Documentation projet
 
 | Élément | Ressource Cloudflare |
 | --- | --- |
-| Site | Pages `snack-traiteur` → https://snack-traiteur.pages.dev |
+| Site | Pages `snack-tipayet` → https://snack-tipayet.pages.dev |
 | API | Worker `snack-traiteur-api`, sans URL publique, joignable seulement via le site |
 | Base | D1 `snack-traiteur` (région WEUR) |
 | Photos | R2 `snack-traiteur-photos` (privé) — **à créer** : R2 doit d'abord être activé dans le tableau de bord Cloudflare |

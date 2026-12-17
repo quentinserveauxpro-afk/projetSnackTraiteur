@@ -1,6 +1,6 @@
 {
   // Site (Cloudflare Pages). L'API est un Worker séparé (worker/wrangler.jsonc).
-  "name": "snack-traiteur",
+  "name": "snack-tipayet",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
   // Relie la fonction functions/api/[[chemin]].js au Worker de l'API :
