@@ -146,6 +146,30 @@ describe('Connexion au compte', () => {
     expect(await screen.findByRole('heading', { name: 'Connexion' })).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: /plats/i })).not.toBeInTheDocument();
   });
+
+  it("US-10 : l'adresse #/gerant ouvre la page de connexion", async () => {
+    window.location.hash = '#/gerant';
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Connexion' })).toBeInTheDocument();
+    expect(screen.getByLabelText(/e-mail/i)).toBeInTheDocument();
+  });
+
+  it("US-10 : l'adresse #/gerant mène aux commandes si le gérant est déjà connecté", async () => {
+    // Session déjà ouverte (cookie encore valide) : /api/session répond gerant: true.
+    const fetchParDefaut = fetch.getMockImplementation();
+    fetch.mockImplementation((url, options) =>
+      url === '/api/session'
+        ? Promise.resolve(new Response(JSON.stringify({ gerant: true })))
+        : fetchParDefaut(url, options),
+    );
+    window.location.hash = '#/gerant';
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: /commandes du jour/i })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/gerant/commandes');
+    expect(screen.queryByLabelText(/mot de passe/i)).not.toBeInTheDocument();
+  });
 });
 
 describe('Gérer les commandes', () => {

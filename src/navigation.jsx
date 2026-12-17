@@ -9,7 +9,8 @@ export function lireRoute(hash) {
   if (premier === 'plat' && second) return { nom: 'plat', id: second };
   if (premier === 'panier') return { nom: 'panier' };
   if (premier === 'confirmation') return { nom: 'confirmation' };
-  if (premier === 'connexion') return { nom: 'connexion' };
+  // #/gerant est le lien à donner au gérant : connexion, ou commandes s'il est déjà connecté.
+  if (premier === 'connexion' || (premier === 'gerant' && !second)) return { nom: 'connexion' };
   if (premier === 'gerant' && second === 'commandes') return { nom: 'gerant-commandes' };
   if (premier === 'gerant' && second === 'plats') return { nom: 'gerant-plats' };
   if (premier === 'gerant' && second === 'plat') return { nom: 'gerant-plat', id: troisieme ?? 'nouveau' };

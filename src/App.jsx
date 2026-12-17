@@ -17,6 +17,7 @@ import PlatsPage from './pages/PlatsPage.jsx';
 export default function App() {
   const [route, setRoute] = useState(() => lireRoute(window.location.hash));
   const [gerant, setGerant] = useState(false);
+  const [sessionVerifiee, setSessionVerifiee] = useState(false);
   const [plats, setPlats] = useState([]);
   const [chargementPlats, setChargementPlats] = useState(true);
   const [erreurPlats, setErreurPlats] = useState(null);
@@ -50,8 +51,14 @@ export default function App() {
     api
       .session()
       .then((session) => setGerant(Boolean(session?.gerant)))
-      .catch(() => setGerant(false));
+      .catch(() => setGerant(false))
+      .finally(() => setSessionVerifiee(true));
   }, []);
+
+  // Un gérant déjà connecté n'a rien à faire sur la page de connexion.
+  useEffect(() => {
+    if (route.nom === 'connexion' && gerant) naviguer('#/gerant/commandes');
+  }, [route.nom, gerant, naviguer]);
 
   // Le gérant reçoit aussi les plats désactivés : on recharge quand la session change.
   useEffect(() => {
@@ -169,6 +176,8 @@ export default function App() {
       case 'confirmation':
         return <ConfirmationPage commande={derniereCommande} />;
       case 'connexion':
+        // Tant que la session n'est pas vérifiée, on n'affiche pas le formulaire pour rien.
+        if (!sessionVerifiee || gerant) return <p className="corps">Chargement…</p>;
         return (
           <ConnexionPage
             onConnecte={() => {
