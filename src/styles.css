@@ -1,0 +1,1345 @@
+/*
+ * Styles repris de la maquette Figma « Snack TiPayet » (écrans M1–M9 et D1–D8).
+ * Mobile d'abord ; la version bureau commence à 768 px.
+ */
+
+/* ---------- Jetons de la maquette ---------- */
+:root {
+  --ocean: #0b4ea2;
+  --ocean-clair: #e3ecf8;
+  --volcan: #e0301e;
+  --volcan-clair: #fde6e3;
+  --lagon: #16a9a1;
+  --lagon-clair: #d5f1ee;
+  --palme: #2f8f5b;
+  --soleil: #ffc72c;
+  --soleil-clair: #fff1c7;
+  --sable: #fff5e4;
+  --blanc: #ffffff;
+  --texte: #0b2545;
+  --texte-doux: #51627a;
+  --texte-brun: #7a5200;
+  --gris-clair: #eef0f3;
+  --bordure: #e7dcc6;
+
+  --ombre-carte: 0 4px 14px rgb(10 38 69 / 10%);
+  --police-marque: 'Pacifico', cursive;
+  --police-titre: 'Baloo 2', system-ui, sans-serif;
+  --police-texte: 'Poppins', system-ui, sans-serif;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ombre-carte: 0 4px 12px rgb(0 0 0 / 12%);
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sable);
+  color: var(--texte);
+  font: 400 16px/1.5 var(--police-texte);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--soleil);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .bureau-seulement {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-seulement {
+    display: none !important;
+  }
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Typographie (styles de texte Figma) ---------- */
+.titre-page {
+  font: 800 24px/1.2 var(--police-titre);
+  color: var(--ocean);
+}
+
+.titre-xl {
+  font: 800 30px/1.15 var(--police-titre);
+  color: var(--texte);
+}
+
+.titre-m {
+  font: 700 19px/1.25 var(--police-titre);
+  color: var(--texte);
+}
+
+.titre-ocean {
+  color: var(--ocean);
+}
+
+.prix {
+  font: 700 20px/1.2 var(--police-titre);
+  color: var(--volcan);
+}
+
+.legende {
+  font: 500 13px/1.4 var(--police-texte);
+  color: var(--texte-doux);
+}
+
+.corps {
+  font: 400 16px/1.5 var(--police-texte);
+}
+
+.corps-fort {
+  font: 600 16px/1.5 var(--police-texte);
+}
+
+.corps-petit {
+  font: 400 14px/1.45 var(--police-texte);
+}
+
+.mention {
+  font: 400 13px/1.4 var(--police-texte);
+  color: var(--texte-doux);
+}
+
+.texte-doux {
+  color: var(--texte-doux);
+}
+
+.texte-volcan {
+  color: var(--volcan);
+}
+
+.texte-ocean {
+  color: var(--ocean);
+}
+
+@media (min-width: 768px) {
+  .titre-page {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+}
+
+/* ---------- Mise en page générale ---------- */
+.application {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 104px;
+}
+
+.deco-palme {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: none;
+}
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .application {
+    padding-bottom: 160px;
+  }
+
+  .deco-palme {
+    right: 40px;
+    bottom: 40px;
+  }
+
+  .contenu {
+    gap: 24px;
+    padding: 32px 48px;
+  }
+
+  .contenu-centre {
+    align-items: center;
+    padding-top: 100px;
+  }
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ligne-serree {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- En-tête et vague ---------- */
+.entete {
+  color: var(--blanc);
+}
+
+.entete-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--ocean);
+}
+
+.entete a,
+.lien-entete {
+  color: var(--blanc);
+  text-decoration: none;
+  font: 600 16px/1.5 var(--police-texte);
+  white-space: nowrap;
+}
+
+.lien-entete {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.lien-entete-petit {
+  font: 500 13px/1.4 var(--police-texte);
+}
+
+.lien-entete-ajout {
+  color: var(--soleil);
+}
+
+.entete .entete-marque {
+  font: 400 18px/1.3 var(--police-marque);
+}
+
+.entete-titre {
+  font: 700 19px/1.25 var(--police-titre);
+  white-space: nowrap;
+}
+
+/* Ordre mobile : à gauche le retour, la marque ou le titre « gauche ». */
+.entete-retour,
+.entete-marque,
+.entete-titre-gauche {
+  order: 1;
+}
+
+.entete-titre {
+  order: 2;
+}
+
+.entete-titre-gauche {
+  order: 1;
+}
+
+.entete-action {
+  order: 3;
+}
+
+.entete-centre .entete-barre {
+  justify-content: center;
+}
+
+.vague {
+  position: relative;
+  height: 14px;
+  background: url('./assets/vague-mobile.svg') repeat-x -10px 0 / 400px 9px;
+}
+
+.vague-losange {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .entete-barre {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 20px 48px;
+  }
+
+  .entete-barre > * {
+    grid-row: 1;
+  }
+
+  .entete-marque {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .entete-titre {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .entete-retour,
+  .entete-action {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .entete-centre .entete-barre {
+    grid-template-columns: 1fr;
+  }
+
+  .entete-centre .entete-marque {
+    grid-column: 1;
+    justify-self: center;
+  }
+
+  .lien-entete-petit {
+    font: 600 16px/1.5 var(--police-texte);
+  }
+
+  .lien-entete-ajout {
+    color: var(--blanc);
+  }
+
+  .vague {
+    background-image: url('./assets/vague-bureau.svg');
+    background-size: 1450px 9px;
+  }
+}
+
+/* ---------- Bandeaux ---------- */
+.bandeau {
+  padding: 12px;
+  border-radius: 12px;
+  font: 400 14px/1.45 var(--police-texte);
+}
+
+.bandeau-info {
+  background: var(--lagon-clair);
+  color: var(--texte);
+}
+
+.bandeau-alerte {
+  background: var(--volcan-clair);
+  color: var(--volcan);
+}
+
+@media (min-width: 768px) {
+  .bandeau {
+    padding: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+/* ---------- Cartes ---------- */
+.carte {
+  background: var(--blanc);
+  border-radius: 16px;
+  box-shadow: var(--ombre-carte);
+}
+
+.photo {
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.photo-vide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ocean-clair);
+}
+
+/* ---------- Badges et puces ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font: 500 13px/1.4 var(--police-texte);
+  white-space: nowrap;
+}
+
+.badge-disponible {
+  background: var(--lagon-clair);
+  color: var(--palme);
+}
+
+.badge-epuise {
+  background: var(--gris-clair);
+  color: var(--texte-doux);
+}
+
+.badge-inactif {
+  background: var(--blanc);
+  color: var(--texte-doux);
+  border: 1px solid var(--bordure);
+}
+
+.badge-a-preparer {
+  background: var(--soleil-clair);
+  color: var(--texte-brun);
+}
+
+.badge-prete {
+  background: var(--lagon);
+  color: var(--blanc);
+}
+
+.badge-annulee {
+  background: var(--volcan-clair);
+  color: var(--volcan);
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puce {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--lagon-clair);
+  color: var(--ocean);
+  font: 500 13px/1.4 var(--police-texte);
+}
+
+.puce-retirable {
+  cursor: pointer;
+}
+
+.puce-saisie {
+  width: 9.5em;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+}
+
+.puce-saisie::placeholder {
+  color: var(--ocean);
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .puce {
+    padding: 6px 14px;
+  }
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: 26px;
+  font: 600 16px/1.2 var(--police-texte);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bouton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bouton-volcan {
+  background: var(--volcan);
+  color: var(--blanc);
+}
+
+.bouton-ocean {
+  background: var(--ocean);
+  color: var(--blanc);
+}
+
+.bouton-lagon {
+  background: var(--lagon);
+  color: var(--blanc);
+}
+
+.bouton-contour-ocean {
+  background: var(--blanc);
+  border-color: var(--ocean);
+  color: var(--ocean);
+}
+
+.bouton-contour-volcan {
+  background: var(--blanc);
+  border-color: var(--volcan);
+  color: var(--volcan);
+}
+
+.bouton-petit {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-size: 14px;
+}
+
+.bouton-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+}
+
+.bouton-icone:hover {
+  background: var(--gris-clair);
+}
+
+.pied-action {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .pied-action {
+    justify-content: flex-end;
+  }
+
+  .pied-action .bouton,
+  .fiche-bouton,
+  .formulaire-bouton {
+    width: 360px;
+  }
+}
+
+/* ---------- Champs ---------- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--blanc);
+  color: var(--texte);
+  font: 400 16px/1.5 var(--police-texte);
+}
+
+.champ .puce-saisie {
+  width: 9.5em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 500 13px/1.4 var(--police-texte);
+}
+
+.champ input[aria-invalid='true'] {
+  border-color: var(--volcan);
+}
+
+.erreur-champ {
+  color: var(--volcan);
+  font: 500 13px/1.4 var(--police-texte);
+}
+
+@media (min-width: 768px) {
+  .champ input,
+  .champ textarea {
+    padding: 14px;
+  }
+}
+
+/* ---------- M1 / D1 : plats du jour ---------- */
+.grille-plats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lien-carte {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 16px;
+}
+
+.carte-plat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.carte-plat-photo {
+  width: 96px;
+  height: 96px;
+}
+
+.carte-plat-infos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .grille-plats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .grille-plats > li {
+    display: flex;
+  }
+
+  .grille-plats .lien-carte,
+  .grille-plats .carte-plat {
+    width: 100%;
+  }
+
+  .carte-plat {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .carte-plat-photo {
+    width: 100%;
+    height: 200px;
+    border-radius: 16px;
+  }
+
+  .carte-plat-infos {
+    gap: 10px;
+  }
+}
+
+/* ---------- M2 / D2 : fiche plat (et M9 / D7 : formulaire) ---------- */
+.fiche-infos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fiche-photo {
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+}
+
+.quantite {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .fiche {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
+    padding-top: 40px;
+  }
+
+  .fiche-photo {
+    width: min(640px, 50%);
+    height: 560px;
+  }
+
+  .fiche-infos {
+    flex: 1;
+    gap: 16px;
+  }
+
+  .quantite {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+}
+
+.selecteur-quantite {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid var(--ocean-clair);
+  border-radius: 26px;
+  background: var(--blanc);
+}
+
+.selecteur-moins,
+.selecteur-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.selecteur-moins {
+  background: var(--ocean-clair);
+}
+
+.selecteur-plus {
+  background: var(--ocean);
+}
+
+.selecteur-moins:disabled,
+.selecteur-plus:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.selecteur-valeur {
+  width: 32px;
+  text-align: center;
+  font: 600 16px/1.5 var(--police-texte);
+}
+
+/* ---------- M3 / D3 : panier ---------- */
+.panier-vide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sur mobile, le récapitulatif se fond dans la colonne (total, puis bouton en bas). */
+.recapitulatif {
+  display: contents;
+}
+
+.panier-titre {
+  order: 1;
+}
+
+.panier-lignes {
+  order: 2;
+  margin: 0;
+  padding: 4px 12px;
+  list-style: none;
+}
+
+.panier-total {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--ocean);
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-weight: 700;
+}
+
+.panier-total span {
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.panier-total strong {
+  color: var(--soleil);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.panier-service-titre {
+  order: 4;
+}
+
+.panier-service {
+  order: 5;
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.panier-coordonnees {
+  order: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.panier-coordonnees legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.champs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recapitulatif [role='alert'] {
+  order: 7;
+}
+
+.recapitulatif .bouton {
+  order: 8;
+}
+
+.panier-ligne {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.panier-ligne-prix {
+  color: var(--volcan);
+}
+
+@media (min-width: 768px) {
+  .contenu-panier {
+    max-width: none;
+    padding: 0;
+  }
+
+  .panier {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    grid-template-rows: repeat(4, auto) 1fr;
+    row-gap: 20px;
+    min-height: calc(100vh - 90px);
+  }
+
+  .panier > :not(.recapitulatif) {
+    grid-column: 1;
+    margin: 0 48px;
+  }
+
+  .panier-titre {
+    margin-top: 40px !important;
+  }
+
+  .panier-lignes {
+    padding: 6px 20px;
+  }
+
+  .panier-ligne {
+    padding: 14px 0;
+  }
+
+  .champs {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .champs .champ {
+    flex: 1;
+  }
+
+  .recapitulatif {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    grid-column: 2;
+    grid-row: 1 / 6;
+    padding: 40px 48px;
+    background: var(--ocean);
+    color: var(--blanc);
+  }
+
+  .recapitulatif-titre {
+    font: 800 24px/1.2 var(--police-titre);
+  }
+
+  .recapitulatif-lignes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .panier-total {
+    margin-top: auto;
+    padding: 0;
+    background: none;
+  }
+
+  .recapitulatif-paiement {
+    color: var(--lagon-clair);
+    font: 400 14px/1.45 var(--police-texte);
+  }
+}
+
+/* ---------- M4 / D4 : confirmation ---------- */
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 0;
+}
+
+.coche {
+  width: 72px;
+  height: 72px;
+  border-radius: 36px;
+  background: var(--palme);
+}
+
+.numero-commande {
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  color: var(--volcan);
+  font: 800 30px/1.15 var(--police-titre);
+}
+
+.confirmation-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+}
+
+.confirmation > .corps-petit {
+  align-self: stretch;
+}
+
+@media (min-width: 768px) {
+  .confirmation {
+    width: 640px;
+    gap: 20px;
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--blanc);
+    box-shadow: var(--ombre-carte);
+    text-align: center;
+  }
+
+  .numero-commande,
+  .confirmation-recap {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .confirmation-recap {
+    gap: 4px;
+  }
+}
+
+/* ---------- M6 / D8 : connexion ---------- */
+.carte-connexion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 8px;
+}
+
+.carte-connexion .bouton {
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .carte-connexion {
+    width: 480px;
+    gap: 16px;
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--blanc);
+    box-shadow: var(--ombre-carte);
+  }
+
+  .carte-connexion .bouton {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Espace gérant : onglets ---------- */
+.onglets {
+  display: flex;
+  gap: 8px;
+}
+
+.onglet {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--blanc);
+  color: var(--texte);
+  font: 600 16px/1.5 var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+}
+
+.onglet-actif {
+  border-color: var(--ocean);
+  background: var(--ocean);
+  color: var(--blanc);
+}
+
+@media (min-width: 768px) {
+  .onglets {
+    max-width: 420px;
+  }
+}
+
+/* ---------- M7 / D5 : commandes du jour ---------- */
+.colonnes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.colonne {
+  display: contents;
+}
+
+.colonne-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colonne-liste:empty {
+  display: none;
+}
+
+.carte-commande {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.carte-commande-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.actions-commande {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+@media (min-width: 768px) {
+  .colonnes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .colonne {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--ocean-clair);
+  }
+
+  .colonne-liste:empty {
+    display: flex;
+  }
+}
+
+/* ---------- M8 / D6 : mes plats ---------- */
+.liste-plats {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mes-plats-aide {
+  order: 4;
+}
+
+.carte-gerant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.carte-inactive {
+  opacity: 0.65;
+}
+
+.carte-gerant-photo {
+  width: 64px;
+  height: 64px;
+}
+
+.carte-gerant-infos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.carte-gerant-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.lien-discret {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lien-discret:hover {
+  text-decoration: underline;
+}
+
+.bouton-dispo {
+  padding: 10px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--blanc);
+  font: 500 13px/1.4 var(--police-texte);
+  cursor: pointer;
+}
+
+.bouton-dispo-epuiser {
+  background: var(--volcan);
+}
+
+.bouton-dispo-retablir {
+  background: var(--lagon);
+}
+
+@media (min-width: 768px) {
+  .liste-plats {
+    gap: 16px;
+  }
+
+  .mes-plats-aide {
+    order: 2;
+  }
+
+  .carte-gerant {
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .carte-gerant-photo {
+    width: 120px;
+    height: 90px;
+  }
+
+  .carte-gerant-infos {
+    gap: 6px;
+  }
+
+  .carte-gerant-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bouton-dispo {
+    width: 220px;
+    height: 52px;
+    border-radius: 26px;
+    font: 600 16px/1.2 var(--police-texte);
+  }
+
+  .bouton-dispo-epuiser {
+    background: var(--blanc);
+    border-color: var(--volcan);
+    color: var(--volcan);
+  }
+}
+
+/* ---------- M9 / D7 : formulaire d'un plat ---------- */
+.zone-photo-bloc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Zone de dépôt : même emplacement et mêmes dimensions que la photo de la maquette. */
+.zone-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border: 2px dashed var(--ocean);
+  border-radius: 12px;
+  background: var(--ocean-clair);
+  cursor: pointer;
+  text-align: center;
+}
+
+.zone-photo-survol {
+  border-style: solid;
+  background: var(--lagon-clair);
+}
+
+.zone-photo:focus-within {
+  outline: 3px solid var(--soleil);
+  outline-offset: 2px;
+}
+
+.zone-photo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zone-photo-consigne {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+}
+
+/* Photo présente : la consigne passe en bandeau discret en bas. */
+.zone-photo-remplie {
+  border-style: solid;
+  border-color: transparent;
+}
+
+.zone-photo-remplie .zone-photo-consigne {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  flex-direction: row;
+  justify-content: center;
+  padding: 8px;
+  background: rgb(255 255 255 / 88%);
+}
+
+.zone-photo-remplie .zone-photo-consigne .legende {
+  display: none;
+}
+
+.formulaire-plat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.formulaire-bouton {
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .zone-photo-bloc {
+    width: min(560px, 45%);
+  }
+
+  .zone-photo {
+    height: 420px;
+    border-radius: 16px;
+  }
+
+  .formulaire-plat {
+    flex: 1;
+    gap: 16px;
+    max-width: 640px;
+  }
+}
+
+/* Maquette D1 : trois colonnes sur grand écran. */
+@media (min-width: 1100px) {
+  .grille-plats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
