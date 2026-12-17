@@ -1168,12 +1168,15 @@ textarea {
   text-decoration: underline;
 }
 
+/* Mêmes dimensions que le bouton « Désactiver / Activer » (.bouton.bouton-petit). */
 .bouton-dispo {
-  padding: 10px;
+  height: 36px;
+  padding: 0 14px;
   border: 2px solid transparent;
-  border-radius: 12px;
+  border-radius: 18px;
   color: var(--blanc);
-  font: 500 13px/1.4 var(--police-texte);
+  font: 600 14px/1.2 var(--police-texte);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1214,11 +1217,9 @@ textarea {
     gap: 12px;
   }
 
-  .bouton-dispo {
-    width: 220px;
-    height: 52px;
-    border-radius: 26px;
-    font: 600 16px/1.2 var(--police-texte);
+  /* Les deux boutons ont la même largeur, quel que soit leur libellé. */
+  .carte-gerant-actions > button {
+    width: 120px;
   }
 
   .bouton-dispo-epuiser {
