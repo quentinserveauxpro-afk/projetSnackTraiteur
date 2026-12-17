@@ -1,0 +1,14 @@
+{
+  // Site (Cloudflare Pages). L'API est un Worker séparé (worker/wrangler.jsonc).
+  "name": "snack-traiteur",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  // Relie la fonction functions/api/[[chemin]].js au Worker de l'API :
+  // le site et l'API partagent ainsi le même domaine (cookie de session first-party).
+  "services": [
+    {
+      "binding": "API",
+      "service": "snack-traiteur-api"
+    }
+  ]
+}
