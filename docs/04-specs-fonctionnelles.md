@@ -36,6 +36,7 @@
 | --- | --- | --- |
 | US-08 | En tant que gérant, je veux pouvoir créer, modifier une fiche plat (nom, photo, prix, description, allergènes) | M |
 | US-09 | En tant que gérant, je veux pouvoir modifier la disponibilité d'un plat | M |
+| US-13 | En tant que gérant, je veux pouvoir activer ou désactiver des repas pour les enlever de la vue client sans les supprimer | M |
 
 ### Connexion au compte
 
