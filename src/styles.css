@@ -540,8 +540,9 @@ textarea {
 }
 
 @media (min-width: 768px) {
+  /* « Voir mon panier » : en bas de la carte du jour, aligné à gauche. */
   .pied-action {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .pied-action .bouton,
