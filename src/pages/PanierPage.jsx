@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { telephoneValide } from '../../shared/telephone.js';
 import iconeFermer from '../assets/icone-fermer.svg';
 import Entete from '../components/Entete.jsx';
 import { formatPrix } from '../format.js';
@@ -29,6 +30,9 @@ export default function PanierPage({ lignes, horaire, service, onEnlever, onComm
     const nouvellesErreurs = {};
     for (const champ of CHAMPS) {
       if (!client[champ.nom].trim()) nouvellesErreurs[champ.nom] = `${champ.libelle} obligatoire`;
+    }
+    if (!nouvellesErreurs.telephone && !telephoneValide(client.telephone)) {
+      nouvellesErreurs.telephone = 'Numéro de téléphone invalide (ex. : 06 92 12 34 56)';
     }
     setErreurs(nouvellesErreurs);
     if (Object.keys(nouvellesErreurs).length > 0) return;

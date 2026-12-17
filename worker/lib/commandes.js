@@ -8,9 +8,9 @@ export {
   minutesLocales,
   priseDeCommandeOuverte,
 } from '../../shared/horaires.js';
+import { telephoneValide } from '../../shared/telephone.js';
 
 const STATUTS = ['en_attente', 'prete', 'annulee', 'terminee'];
-const TELEPHONE = /^[0-9+ .()-]{6,20}$/;
 const ALPHABET_NUMERO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function texteRequis(valeur, max) {
@@ -25,7 +25,7 @@ export function validerCommande(corps) {
   const erreurs = {};
   if (!texteRequis(corps.nom, 100)) erreurs.nom = 'Nom requis';
   if (!texteRequis(corps.prenom, 100)) erreurs.prenom = 'Prénom requis';
-  if (!texteRequis(corps.telephone, 20) || !TELEPHONE.test(corps.telephone.trim())) {
+  if (!texteRequis(corps.telephone, 20) || !telephoneValide(corps.telephone)) {
     erreurs.telephone = 'Téléphone invalide';
   }
 
