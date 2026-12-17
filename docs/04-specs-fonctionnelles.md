@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | US-04 | En tant que client, je veux pouvoir ajouter et enlever des plats de mon panier, et avoir le récapitulatif de avec le prix de chaque plat et le total | M |
 | US-05 | En tant que client, je veux une confirmation de ma commande avec un numéro de commande | M |
-| US-06 | En tant que client, je veux pouvoir annuler ma commande | M |
+| US-06 | En tant que client, je veux pouvoir annuler ma commande | C |
 
 ### Renseigner ses coordonnées
 
