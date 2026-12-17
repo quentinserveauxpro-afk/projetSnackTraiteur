@@ -74,6 +74,9 @@ beforeEach(() => {
   URL.createObjectURL = vi.fn(() => 'blob:apercu');
   URL.revokeObjectURL = vi.fn();
 
+  // jsdom n'implémente pas le défilement : la navigation appelle scrollTo à chaque page.
+  window.scrollTo = vi.fn();
+
   const donnees = creerDonnees();
   window.location.hash = '';
 
