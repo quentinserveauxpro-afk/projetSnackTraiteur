@@ -114,13 +114,6 @@ export default function CommandesPage({ onDeconnexion }) {
                             >
                               Prête
                             </button>
-                            <button
-                              type="button"
-                              className="bouton bouton-petit bouton-contour-volcan"
-                              onClick={() => changerStatut(commande, 'annulee')}
-                            >
-                              Annuler
-                            </button>
                           </div>
                         )}
                         {commande.statut === 'prete' && (
@@ -131,6 +124,13 @@ export default function CommandesPage({ onDeconnexion }) {
                               onClick={() => changerStatut(commande, 'terminee')}
                             >
                               Retirée
+                            </button>
+                            <button
+                              type="button"
+                              className="bouton bouton-petit bouton-contour-volcan"
+                              onClick={() => changerStatut(commande, 'annulee')}
+                            >
+                              Annuler
                             </button>
                           </div>
                         )}
