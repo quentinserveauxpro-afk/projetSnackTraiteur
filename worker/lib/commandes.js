@@ -1,7 +1,13 @@
 // Règles métier liées aux commandes. Fonctions pures : testables sans Cloudflare.
 
 // Les créneaux sont partagés avec le site : voir shared/horaires.js.
-export { CRENEAUX, FUSEAU, minutesLocales, priseDeCommandeOuverte } from '../../shared/horaires.js';
+export {
+  CONTROLE_HORAIRES,
+  CRENEAUX,
+  FUSEAU,
+  minutesLocales,
+  priseDeCommandeOuverte,
+} from '../../shared/horaires.js';
 
 const STATUTS = ['en_attente', 'prete', 'annulee', 'terminee'];
 const TELEPHONE = /^[0-9+ .()-]{6,20}$/;

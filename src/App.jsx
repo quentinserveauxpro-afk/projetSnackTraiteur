@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { bandeauHoraire, serviceEnCours } from '../shared/horaires.js';
+import {
+  BANDEAU_SANS_HORAIRES,
+  CONTROLE_HORAIRES,
+  SERVICE_SANS_HORAIRES,
+  bandeauHoraire,
+  serviceEnCours,
+} from '../shared/horaires.js';
 import { api } from './api.js';
 import palmeBureau from './assets/palme-bureau.svg';
 import palmeMobile from './assets/palme-mobile.svg';
@@ -67,8 +73,9 @@ export default function App() {
 
   // Recalculé à chaque affichage : le bandeau suit l'heure de La Réunion.
   const maintenant = new Date();
-  const horaire = bandeauHoraire(maintenant);
-  const service = serviceEnCours(maintenant);
+  // Contrôle des horaires désactivé (CONTROLE_HORAIRES) : commandes ouvertes à toute heure.
+  const horaire = CONTROLE_HORAIRES ? bandeauHoraire(maintenant) : BANDEAU_SANS_HORAIRES;
+  const service = serviceEnCours(maintenant) ?? (CONTROLE_HORAIRES ? null : SERVICE_SANS_HORAIRES);
   const nbArticles = panier.reduce((somme, l) => somme + l.quantite, 0);
   const totalPanier = panier.reduce((somme, l) => somme + l.plat.prix * l.quantite, 0);
 

@@ -3,6 +3,23 @@
 
 export const FUSEAU = 'Indian/Reunion';
 
+// Interrupteur du contrôle des horaires de service.
+// false : les commandes sont acceptées à toute heure (site et API).
+// true  : commandes seulement pendant les créneaux de SERVICES ci-dessous.
+// Le calcul des créneaux reste en place ; il suffit de repasser à true.
+export const CONTROLE_HORAIRES = false;
+
+// Bandeau et retrait affichés quand le contrôle des horaires est désactivé.
+export const BANDEAU_SANS_HORAIRES = {
+  ouvert: true,
+  texte: 'Commandes ouvertes. Retrait au snack, paiement en espèces.',
+};
+export const SERVICE_SANS_HORAIRES = {
+  id: 'libre',
+  retrait: 'Retrait au snack, paiement en espèces.',
+  confirmation: 'Retrait au snack',
+};
+
 export const SERVICES = [
   {
     id: 'midi',

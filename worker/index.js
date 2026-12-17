@@ -9,6 +9,7 @@ import {
   verifierSession,
 } from './lib/auth.js';
 import {
+  CONTROLE_HORAIRES,
   genererNumero,
   priseDeCommandeOuverte,
   validerCommande,
@@ -104,7 +105,7 @@ async function changerVisibilite(requete, env, id) {
 // ----- Commandes -----
 
 async function creerCommande(requete, env) {
-  if (!priseDeCommandeOuverte()) {
+  if (CONTROLE_HORAIRES && !priseDeCommandeOuverte()) {
     return erreur(403, 'La prise de commande est fermée (9 h–11 h, 17 h–21 h).');
   }
 
